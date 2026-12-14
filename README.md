@@ -1,28 +1,44 @@
 # kcenon vcpkg Registry
 
-Private vcpkg registry for the kcenon C++20 ecosystem packages.
+**Status: active** | **Published packages:** 8 Core kcenon C++20 ports
+
+Public vcpkg custom registry for the kcenon C++20 ecosystem packages.
 
 ## Available Ports
 
 Generated with `python3 scripts/port_table.py` from `versions/baseline.json` and
 `ports/*/vcpkg.json`. Re-run it after every version or port-version change.
-A consumer resolves `<version>#<port-version>`, for example `0.3.2#2`.
+A consumer resolves `<version>#<port-version>`, for example `0.3.2#3`.
 
 | Package | Version | Port version | Description |
 |---------|---------|--------------|-------------|
 | kcenon-common-system | 0.2.0 | 3 | High-performance C++20 foundation library providing Result<T> pattern, interfaces, and common utilities |
-| kcenon-thread-system | 0.3.2 | 2 | High-performance C++20 multithreading framework with lock-free queues and adaptive optimization |
-| kcenon-logger-system | 0.1.3 | 10 | High-performance C++20 async logging framework with 4.34M msg/sec throughput, 148ns latency, and modular architecture |
+| kcenon-thread-system | 0.3.2 | 3 | High-performance C++20 multithreading framework with lock-free queues and adaptive optimization |
+| kcenon-logger-system | 0.1.3 | 10 | C++20 async logging framework with pluggable writers, encryption, and modular architecture |
 | kcenon-container-system | 1.0.0 | 1 | Advanced C++20 Container System with Thread-Safe Operations and Messaging Integration |
 | kcenon-monitoring-system | 0.1.0 | 8 | High-performance C++20 monitoring system with metrics collection, distributed tracing, and container monitoring |
 | kcenon-database-system | 0.1.1 | 4 | Pure, lightweight C++20 Core DAL library with unified access to PostgreSQL, SQLite, MongoDB, and Redis |
 | kcenon-network-system | 0.1.1 | 10 | Modern C++20 async network library with TCP/UDP, HTTP/1.1, WebSocket, and TLS 1.3 support |
 | kcenon-pacs-system | 0.1.0 | 11 | Modern C++20 PACS (Picture Archiving and Communication System) built on the kcenon ecosystem |
 
-Descriptions are copied from each port's `vcpkg.json`, which is synced from the
-source repository. Performance figures in them were measured there, not in this
-registry: the logger-system figures come from
-[logger_system docs/BENCHMARKS.md](https://github.com/kcenon/logger_system/blob/main/docs/BENCHMARKS.md).
+Versions and port-versions match `versions/baseline.json`. Benchmark measurements are
+maintained in each source repository (for example,
+[logger_system docs/BENCHMARKS.md](https://github.com/kcenon/logger_system/blob/main/docs/BENCHMARKS.md)),
+not in this registry.
+
+## Ecosystem Scope
+
+This registry hosts the **Core 8** C++20 packages of the 14-repository kcenon ecosystem.
+The remaining 4 C++20 repositories ([messaging_system](https://github.com/kcenon/messaging_system)
+[`experimental`], [file_trans_system](https://github.com/kcenon/file_trans_system),
+[pacs_bridge](https://github.com/kcenon/pacs_bridge), and
+[dicom_viewer](https://github.com/kcenon/dicom_viewer)) are not yet published in this registry
+and are consumed via CMake / `FetchContent`; [dcmtk-docker](https://github.com/kcenon/dcmtk-docker)
+is a standalone Docker integration test peer.
+
+See [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md) and
+[kcenon Ecosystem Overview](https://github.com/kcenon/common_system/blob/main/docs/ECOSYSTEM_OVERVIEW.md)
+for the complete 14-repository catalog, dependency graph, and baseline matrix.
 
 ## Dependency Graph
 
