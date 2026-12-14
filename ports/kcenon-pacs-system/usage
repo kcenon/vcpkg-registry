@@ -4,20 +4,20 @@ The package kcenon-pacs-system provides CMake targets:
 
     # Core targets (always available)
     target_link_libraries(main PRIVATE
-        pacs_system::core           # Tags, elements, datasets, Part 10 file I/O, dictionary
-        pacs_system::encoding       # VR types, transfer syntaxes, compression codecs
-        pacs_system::network        # PDU encode/decode, association state machine, DIMSE
-        pacs_system::client         # Job/routing/sync/prefetch/remote node management
-        pacs_system::services       # SCP/SCU implementations, SOP class registry
-        pacs_system::security       # RBAC, anonymization, digital signatures, TLS
-        pacs_system::integration    # Adapters to kcenon ecosystem (container, logger, network)
+        kcenon::pacs::core           # Tags, elements, datasets, Part 10 file I/O, dictionary
+        kcenon::pacs::encoding       # VR types, transfer syntaxes, compression codecs
+        kcenon::pacs::network        # PDU encode/decode, association state machine, DIMSE
+        kcenon::pacs::client         # Job/routing/sync/prefetch/remote node management
+        kcenon::pacs::services       # SCP/SCU implementations, SOP class registry
+        kcenon::pacs::security       # RBAC, anonymization, digital signatures, TLS
+        kcenon::pacs::integration    # Adapters to kcenon ecosystem (container, logger, network)
     )
 
     # Optional targets (require enabling the corresponding vcpkg feature)
     target_link_libraries(main PRIVATE
-        pacs_system::storage        # [storage]  SQLite3-based PACS storage and indexing
-        pacs_system::ai             # [storage]  AI service connector, result handler (SR/SEG)
-        pacs_system::monitoring     # [storage]  Health checks, Prometheus metrics
-        pacs_system::workflow       # [storage]  Auto prefetch, task scheduler, study lock
-        pacs_system::web            # [rest-api] DICOMweb REST API (WADO/STOW/QIDO) via Crow
+        kcenon::pacs::storage        # [storage]  SQLite3-based PACS storage and indexing
+        kcenon::pacs::ai             # [storage]  AI service connector, result handler (SR/SEG)
+        kcenon::pacs::monitoring     # [storage]  Health checks, Prometheus metrics
+        kcenon::pacs::workflow       # [storage]  Auto prefetch, task scheduler, study lock
+        kcenon::pacs::web            # [rest-api] DICOMweb REST API (WADO/STOW/QIDO) via Crow
     )
