@@ -205,7 +205,7 @@ Notes:
 The package kcenon-common-system provides CMake targets:
 
     find_package(common_system CONFIG REQUIRED)
-    target_link_libraries(main PRIVATE common_system::common_system)
+    target_link_libraries(main PRIVATE kcenon::common_system)
 ```
 
 ### Step 4: Compute the SHA512 Hash
@@ -392,12 +392,12 @@ Tier 1: kcenon-thread-system          (depends on common)
      ↓
 Tier 2: kcenon-logger-system          (depends on common)
      ↓
-Tier 3: kcenon-monitoring-system      (depends on common)
+Tier 3: kcenon-monitoring-system      (depends on common, thread)
         kcenon-database-system         (depends on common)
      ↓
-Tier 4: kcenon-network-system         (depends on common, container, thread)
+Tier 4: kcenon-network-system         (depends on common, thread)
      ↓
-Tier 5: kcenon-pacs-system            (depends on common, container, network, thread)
+Tier 5: kcenon-pacs-system            (depends on common, container, logger, network, thread)
 ```
 
 Each tier's PR should only be submitted after the previous tier's ports are merged.
