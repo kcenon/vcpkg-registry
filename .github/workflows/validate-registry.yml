@@ -127,3 +127,6 @@ jobs:
             exit 1
           fi
           echo "All git-tree references valid"
+
+      - name: Validate README port table
+        run: python3 scripts/port_table.py --check

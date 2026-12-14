@@ -19,7 +19,7 @@ A consumer resolves `<version>#<port-version>`, for example `0.3.2#3`.
 | kcenon-monitoring-system | 0.1.0 | 8 | High-performance C++20 monitoring system with metrics collection, distributed tracing, and container monitoring |
 | kcenon-database-system | 0.1.1 | 4 | Pure, lightweight C++20 Core DAL library with unified access to PostgreSQL, SQLite, MongoDB, and Redis |
 | kcenon-network-system | 0.1.1 | 10 | Modern C++20 async network library with TCP/UDP, HTTP/1.1, WebSocket, and TLS 1.3 support |
-| kcenon-pacs-system | 0.1.0 | 11 | Modern C++20 PACS (Picture Archiving and Communication System) built on the kcenon ecosystem |
+| kcenon-pacs-system | 0.1.0 | 12 | Modern C++20 PACS (Picture Archiving and Communication System) built on the kcenon ecosystem |
 
 Versions and port-versions match `versions/baseline.json`. Benchmark measurements are
 maintained in each source repository (for example,
