@@ -163,7 +163,7 @@ For each port the CI pipeline performs four steps:
 
 | Platform | Triplet |
 |----------|---------|
-| Ubuntu (latest) | `x64-linux` |
+| Ubuntu 24.04 | `x64-linux` |
 | macOS (latest) | `arm64-osx` |
 | Windows (latest) | `x64-windows` |
 

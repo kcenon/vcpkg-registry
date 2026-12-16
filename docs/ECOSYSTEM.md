@@ -19,7 +19,7 @@ This registry distributes the Core 8 C++20 repositories matching `versions/basel
 | 3 | `kcenon-monitoring-system` | `0.1.0#8` | [monitoring_system](https://github.com/kcenon/monitoring_system) |
 | 3 | `kcenon-database-system` | `0.1.1#4` | [database_system](https://github.com/kcenon/database_system) |
 | 4 | `kcenon-network-system` | `0.1.1#10` | [network_system](https://github.com/kcenon/network_system) |
-| 5 | `kcenon-pacs-system` | `0.1.0#11` | [pacs_system](https://github.com/kcenon/pacs_system) |
+| 5 | `kcenon-pacs-system` | `0.1.0#12` | [pacs_system](https://github.com/kcenon/pacs_system) |
 
 ## Repositories Outside This Registry
 
