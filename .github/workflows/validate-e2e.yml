@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-24.04, macos-latest, windows-latest]
         port:
           - kcenon-common-system
           - kcenon-thread-system
@@ -60,14 +60,14 @@ jobs:
     timeout-minutes: 120
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ env.REGISTRY_COMMIT }}
 
       - name: Check out shared installed-worker contract
         if: matrix.port == 'kcenon-thread-system'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: kcenon/common_system
           ref: 4aa24d2650c1d3d8446f7e9f681824bec12b5112
@@ -76,6 +76,7 @@ jobs:
       - name: Install system dependencies (Linux)
         if: runner.os == 'Linux'
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources
           sudo apt-get update
           sudo apt-get install -y autoconf-archive pkg-config
 
@@ -110,7 +111,7 @@ jobs:
           echo "MACOSX_DEPLOYMENT_TARGET=$(sw_vers -productVersion)" >> $GITHUB_ENV
 
       - name: Check out pinned vcpkg tools
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: microsoft/vcpkg
           ref: ${{ env.VCPKG_TOOL_COMMIT }}
@@ -228,7 +229,7 @@ jobs:
 
       - name: Upload install and consumer logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-${{ matrix.port }}-${{ matrix.os }}
           path: |
