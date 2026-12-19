@@ -12,11 +12,11 @@ A consumer resolves `<version>#<port-version>`, for example `0.3.2#3`.
 
 | Package | Version | Port version | Description |
 |---------|---------|--------------|-------------|
-| kcenon-common-system | 0.2.0 | 3 | High-performance C++20 foundation library providing Result<T> pattern, interfaces, and common utilities |
-| kcenon-thread-system | 0.3.2 | 3 | High-performance C++20 multithreading framework with lock-free queues and adaptive optimization |
+| kcenon-common-system | 0.2.0 | 3 | C++20 foundation library providing Result<T> pattern, interfaces, and common utilities |
+| kcenon-thread-system | 0.3.2 | 3 | C++20 multithreading framework with lock-free queues and adaptive optimization |
 | kcenon-logger-system | 0.1.3 | 11 | C++20 async logging framework with pluggable writers, encryption, and modular architecture |
 | kcenon-container-system | 1.0.0 | 2 | Advanced C++20 Container System with Thread-Safe Operations and Messaging Integration |
-| kcenon-monitoring-system | 0.1.0 | 8 | High-performance C++20 monitoring system with metrics collection, distributed tracing, and container monitoring |
+| kcenon-monitoring-system | 0.1.0 | 8 | C++20 monitoring system with metrics collection, distributed tracing, and container monitoring |
 | kcenon-database-system | 0.1.1 | 4 | Pure, lightweight C++20 Core DAL library with unified access to PostgreSQL, SQLite, MongoDB, and Redis |
 | kcenon-network-system | 0.1.1 | 10 | Modern C++20 async network library with TCP/UDP, HTTP/1.1, WebSocket, and TLS 1.3 support |
 | kcenon-pacs-system | 0.1.0 | 12 | Modern C++20 PACS (Picture Archiving and Communication System) built on the kcenon ecosystem |
@@ -41,6 +41,8 @@ See [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md) and
 for the complete 14-repository catalog, dependency graph, and baseline matrix.
 
 ## Dependency Graph
+
+Derived from `ports/*/vcpkg.json` and documented in [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md):
 
 ```
 Tier 0: common-system
@@ -143,9 +145,11 @@ Each source repository maintains its port definition at:
 
 ## End-to-End Validation
 
-Every push and pull request to `main` triggers an end-to-end validation
-workflow that verifies all 8 ports can be installed, discovered via CMake, and
-linked into a consumer application.
+Every push and pull request to `main` triggers the workflow
+(`.github/workflows/validate-e2e.yml`), and a daily `03:17 UTC` scheduled run
+re-downloads every archive with the binary cache disabled
+(`VCPKG_BINARY_SOURCES: clear`) to re-verify SHA512 checksums, CMake
+discovery (`find_package(<port> CONFIG REQUIRED)`), and linkage.
 
 ### What Is Validated
 
