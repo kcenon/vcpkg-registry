@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1205.0 501" width="1205.0" height="501" role="img" aria-label="Pipeline diagram of Strategy B portfile sync from source repositories to consumers and Core 8 dependency tiers">
+  <title>Strategy B: Local Portfile Sync &amp; Core 8 Dependency Tiers</title>
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000000" flood-opacity="0.40"/>
+    </filter>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="1205.0" height="501" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Strategy B: Local Portfile Sync &amp; Core 8 Dependency Tiers</text>
+  <text x="24" y="54" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#94a3b8">Per-repository vcpkg-ports/ maintenance synced to kcenon/vcpkg-registry on release, plus Core 8 tier hierarchy</text>
+  <g class="dg-pill">
+    <rect x="1100.9" y="20" width="80.2" height="20" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+    <text x="1141.0" y="33.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#d1fae5" text-anchor="middle">21 E2E Jobs</text>
+  </g>
+  <g class="dg-pill">
+    <rect x="1006" y="20" width="86.9" height="20" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="1"/>
+    <text x="1049.4" y="33.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#e0e7ff" text-anchor="middle">Core 8 Ports</text>
+  </g>
+  <g class="dg-pill">
+    <rect x="921.2" y="20" width="76.8" height="20" rx="10" fill="#0f172a" stroke="#60a5fa" stroke-width="1"/>
+    <text x="959.6" y="33.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#dbeafe" text-anchor="middle">Strategy B</text>
+  </g>
+  <line x1="24" y1="66" x2="1181.0" y2="66" stroke="#334155" stroke-width="1"/>
+  <g class="dg-container">
+    <rect x="24" y="78" width="1157.0" height="149.5" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M34,78 h1137.0 a10,10 0 0 1 10,10 v18 h-1157.0 v-18 a10,10 0 0 1 10,-10 z" fill="#1e3a8a" opacity="0.90"/>
+    <line x1="24" y1="106" x2="1181.0" y2="106" stroke="#60a5fa" stroke-width="0.8" opacity="0.45"/>
+    <text x="38" y="96.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#dbeafe">1. Strategy B: Local Portfile Maintenance &amp; Registry Sync Pipeline</text>
+  </g>
+  <g class="dg-card">
+    <rect x="38" y="116" width="213.6" height="97.5" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M48,116 h193.6 a10,10 0 0 1 10,10 v18 h-213.6 v-18 a10,10 0 0 1 10,-10 z" fill="#334155" opacity="0.90"/>
+    <line x1="38" y1="144" x2="251.6" y2="144" stroke="#94a3b8" stroke-width="0.8" opacity="0.45"/>
+    <text x="144.8" y="134.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9" text-anchor="middle">1. Source Repo</text>
+    <text x="52" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#cbd5e1">{repo}/vcpkg-ports/</text>
+    <text x="52" y="176.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#cbd5e1">kcenon-{name}/portfile.cmake</text>
+    <text x="52" y="193" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#cbd5e1">Atomic source + port PRs</text>
+  </g>
+  <path d="M 251.6 164.8 L 277.6 164.8" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <g class="dg-card">
+    <rect x="279.6" y="116" width="216.3" height="97.5" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M289.6,116 h196.3 a10,10 0 0 1 10,10 v18 h-216.3 v-18 a10,10 0 0 1 10,-10 z" fill="#1e3a8a" opacity="0.90"/>
+    <line x1="279.6" y1="144" x2="495.9" y2="144" stroke="#60a5fa" stroke-width="0.8" opacity="0.45"/>
+    <text x="387.7" y="134.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#dbeafe" text-anchor="middle">2. Release Sync</text>
+    <text x="293.6" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">Copy to ports/kcenon-{name}/</text>
+    <text x="293.6" y="176.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">Update release SHA512</text>
+    <text x="293.6" y="193" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">Sync vcpkg.json &amp; usage</text>
+  </g>
+  <path d="M 495.9 164.8 L 521.9 164.8" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <g class="dg-card">
+    <rect x="523.9" y="116" width="196.0" height="97.5" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M533.9,116 h176.0 a10,10 0 0 1 10,10 v18 h-196.0 v-18 a10,10 0 0 1 10,-10 z" fill="#312e81" opacity="0.90"/>
+    <line x1="523.9" y1="144" x2="719.9" y2="144" stroke="#818cf8" stroke-width="0.8" opacity="0.45"/>
+    <text x="621.9" y="134.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#e0e7ff" text-anchor="middle">3. Version Database</text>
+    <text x="537.9" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">vcpkg x-add-version --all</text>
+    <text x="537.9" y="176.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">versions/baseline.json</text>
+    <text x="537.9" y="193" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">versions/k-/ git-tree SHA</text>
+  </g>
+  <path d="M 719.9 164.8 L 745.9 164.8" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <g class="dg-card">
+    <rect x="747.9" y="116" width="202.2" height="97.5" rx="10" fill="#022c22" stroke="#34d399" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M757.9,116 h182.2 a10,10 0 0 1 10,10 v18 h-202.2 v-18 a10,10 0 0 1 10,-10 z" fill="#065f46" opacity="0.90"/>
+    <line x1="747.9" y1="144" x2="950.1" y2="144" stroke="#34d399" stroke-width="0.8" opacity="0.45"/>
+    <text x="849.0" y="134.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#d1fae5" text-anchor="middle">4. CI Gates (21 Jobs)</text>
+    <text x="761.9" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">validate-registry.yml</text>
+    <text x="761.9" y="176.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">validate-e2e.yml (no cache)</text>
+    <text x="761.9" y="193" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">Linux / macOS / Windows</text>
+  </g>
+  <path d="M 950.1 164.8 L 976.1 164.8" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <g class="dg-card">
+    <rect x="978.1" y="116" width="189.0" height="97.5" rx="10" fill="#042f2e" stroke="#2dd4bf" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M988.1,116 h169.0 a10,10 0 0 1 10,10 v18 h-189.0 v-18 a10,10 0 0 1 10,-10 z" fill="#115e59" opacity="0.90"/>
+    <line x1="978.1" y1="144" x2="1167.0" y2="144" stroke="#2dd4bf" stroke-width="0.8" opacity="0.45"/>
+    <text x="1072.6" y="134.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ccfbf1" text-anchor="middle">5. Consumer Project</text>
+    <text x="992.1" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">vcpkg-configuration.json</text>
+    <text x="992.1" y="176.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">baseline: &lt;commit-sha&gt;</text>
+    <text x="992.1" y="193" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">vcpkg install kcenon-*</text>
+  </g>
+  <g class="dg-container">
+    <rect x="24" y="245.5" width="1157.0" height="193.5" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M34,245.5 h1137.0 a10,10 0 0 1 10,10 v18 h-1157.0 v-18 a10,10 0 0 1 10,-10 z" fill="#312e81" opacity="0.90"/>
+    <line x1="24" y1="273.5" x2="1181.0" y2="273.5" stroke="#818cf8" stroke-width="0.8" opacity="0.45"/>
+    <text x="38" y="264" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#e0e7ff">2. Core 8 Dependency Tiers (versions/baseline.json)</text>
+  </g>
+  <g class="dg-card">
+    <rect x="38" y="283.5" width="151.2" height="97.5" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M48,283.5 h131.2 a10,10 0 0 1 10,10 v18 h-151.2 v-18 a10,10 0 0 1 10,-10 z" fill="#312e81" opacity="0.90"/>
+    <line x1="38" y1="311.5" x2="189.2" y2="311.5" stroke="#818cf8" stroke-width="0.8" opacity="0.45"/>
+    <text x="113.6" y="302" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#e0e7ff" text-anchor="middle">Tier 0: Foundation</text>
+    <text x="52" y="327.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">kcenon-common-system</text>
+    <text x="52" y="344" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">0.2.0#3</text>
+    <text x="52" y="360.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">No kcenon deps</text>
+  </g>
+  <path d="M 189.2 332.2 L 215.2 332.2" fill="none" stroke="#818cf8" stroke-width="1.6" marker-end="url(#arrow-indigo)"/>
+  <g class="dg-card">
+    <rect x="217.2" y="283.5" width="168.8" height="97.5" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M227.2,283.5 h148.8 a10,10 0 0 1 10,10 v18 h-168.8 v-18 a10,10 0 0 1 10,-10 z" fill="#1e3a8a" opacity="0.90"/>
+    <line x1="217.2" y1="311.5" x2="386" y2="311.5" stroke="#60a5fa" stroke-width="0.8" opacity="0.45"/>
+    <text x="301.6" y="302" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#dbeafe" text-anchor="middle">Tier 1: Core</text>
+    <text x="231.2" y="327.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">thread-system 0.3.2#3</text>
+    <text x="231.2" y="344" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">container-system 1.0.0#2</text>
+    <text x="231.2" y="360.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">Depends on: common</text>
+  </g>
+  <path d="M 386 332.2 L 412 332.2" fill="none" stroke="#818cf8" stroke-width="1.6" marker-end="url(#arrow-indigo)"/>
+  <g class="dg-card">
+    <rect x="414" y="283.5" width="171.4" height="97.5" rx="10" fill="#042f2e" stroke="#2dd4bf" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M424,283.5 h151.4 a10,10 0 0 1 10,10 v18 h-171.4 v-18 a10,10 0 0 1 10,-10 z" fill="#115e59" opacity="0.90"/>
+    <line x1="414" y1="311.5" x2="585.4" y2="311.5" stroke="#2dd4bf" stroke-width="0.8" opacity="0.45"/>
+    <text x="499.7" y="302" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ccfbf1" text-anchor="middle">Tier 2: Logging</text>
+    <text x="428" y="327.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">kcenon-logger-system</text>
+    <text x="428" y="344" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">0.1.3#11</text>
+    <text x="428" y="360.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">Req: common | Opt: thread</text>
+  </g>
+  <path d="M 585.4 332.2 L 611.4 332.2" fill="none" stroke="#818cf8" stroke-width="1.6" marker-end="url(#arrow-indigo)"/>
+  <g class="dg-card">
+    <rect x="613.4" y="283.5" width="173.2" height="97.5" rx="10" fill="#271a03" stroke="#fbbf24" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M623.4,283.5 h153.2 a10,10 0 0 1 10,10 v18 h-173.2 v-18 a10,10 0 0 1 10,-10 z" fill="#78350f" opacity="0.90"/>
+    <line x1="613.4" y1="311.5" x2="786.6" y2="311.5" stroke="#fbbf24" stroke-width="0.8" opacity="0.45"/>
+    <text x="700.0" y="302" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fef3c7" text-anchor="middle">Tier 3: Data &amp; Obs.</text>
+    <text x="627.4" y="327.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">monitoring-system 0.1.0#8</text>
+    <text x="627.4" y="344" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">database-system 0.1.1#4</text>
+    <text x="627.4" y="360.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">Req: common, (thread)</text>
+  </g>
+  <path d="M 786.6 332.2 L 812.6 332.2" fill="none" stroke="#818cf8" stroke-width="1.6" marker-end="url(#arrow-indigo)"/>
+  <g class="dg-card">
+    <rect x="814.6" y="283.5" width="157.4" height="97.5" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M824.6,283.5 h137.4 a10,10 0 0 1 10,10 v18 h-157.4 v-18 a10,10 0 0 1 10,-10 z" fill="#1e3a8a" opacity="0.90"/>
+    <line x1="814.6" y1="311.5" x2="972" y2="311.5" stroke="#60a5fa" stroke-width="0.8" opacity="0.45"/>
+    <text x="893.3" y="302" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#dbeafe" text-anchor="middle">Tier 4: Network</text>
+    <text x="828.6" y="327.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">kcenon-network-system</text>
+    <text x="828.6" y="344" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">0.1.1#10</text>
+    <text x="828.6" y="360.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">Req: common, thread</text>
+  </g>
+  <path d="M 972 332.2 L 998 332.2" fill="none" stroke="#818cf8" stroke-width="1.6" marker-end="url(#arrow-indigo)"/>
+  <g class="dg-card">
+    <rect x="1000" y="283.5" width="167.0" height="97.5" rx="10" fill="#022c22" stroke="#34d399" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M1010,283.5 h147.0 a10,10 0 0 1 10,10 v18 h-167.0 v-18 a10,10 0 0 1 10,-10 z" fill="#065f46" opacity="0.90"/>
+    <line x1="1000" y1="311.5" x2="1167.0" y2="311.5" stroke="#34d399" stroke-width="0.8" opacity="0.45"/>
+    <text x="1083.5" y="302" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#d1fae5" text-anchor="middle">Tier 5: Medical</text>
+    <text x="1014" y="327.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">kcenon-pacs-system</text>
+    <text x="1014" y="344" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">0.1.0#12</text>
+    <text x="1014" y="360.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#e2e8f0">Req: Tiers 0-2 + network</text>
+  </g>
+  <g class="dg-note">
+    <rect x="38" y="393" width="1129.0" height="32" rx="8" fill="#271a03" stroke="#fbbf24" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="50" y="411" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#cbd5e1">Note: Windows E2E excludes logger, network, and pacs (upstream linker errors); Thread adds x64-windows-asan + ABI negative tests.</text>
+  </g>
+  <g class="dg-legend">
+    <rect x="24" y="453" width="1157.0" height="32" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <line x1="40" y1="469" x2="66" y2="469" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <text x="74" y="472.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#cbd5e1">Strategy B port sync and CI validation workflow</text>
+    <line x1="356.7" y1="469" x2="382.7" y2="469" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arrow-indigo)"/>
+    <text x="390.7" y="472.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#cbd5e1">Core 8 dependency tier ordering (Tier 0 -&gt; Tier 5)</text>
+  </g>
+</svg>

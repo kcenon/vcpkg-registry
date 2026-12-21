@@ -19,7 +19,7 @@ working links.
 Run from the repository root with Python 3.9 or later:
 
 ```bash
-python3 scripts/readme_lint.py README.md
+python3 scripts/readme_lint.py README.md README.kr.md
 python3 -m unittest discover -s scripts/tests -p 'test_readme_lint.py'
 ```
 
@@ -41,7 +41,8 @@ these checks on pull requests touching README or policy files.
 - Put all measured performance, coverage, and migration percentages in the
   relevant evidence document, not the README. Source comments never exempt a
   figure, and inline code formatting does not exempt a prose claim.
-- Only GitHub Actions workflow badges for this repository are allowed. Each image
+- Only GitHub Actions workflow badges for this repository and local declarative
+  diagrams under `docs/assets/diagrams/*.svg` are allowed. Each badge image
   must reference an existing `.github/workflows/*.yml` or `*.yaml` file. Use
   ordinary links for license and external dashboards.
 
