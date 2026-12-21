@@ -1,3 +1,13 @@
+---
+doc_id: "VCP-GUID-032"
+doc_title: "Publishing to the Official vcpkg Registry"
+doc_version: "1.0.0"
+doc_date: "2026-12-21"
+doc_status: "Released"
+project: "vcpkg-registry"
+category: "GUID"
+---
+
 # Publishing to the Official vcpkg Registry
 
 This guide documents how to publish kcenon ecosystem ports to the
@@ -60,7 +70,7 @@ vcpkg install kcenon-common-system
 Maintain **both** registries simultaneously:
 
 - **Custom registry** — for rapid iteration, pre-release versions, and internal ecosystem use
-- **Official registry** — for stable, production-ready releases
+- **Official registry** — for stable, tagged releases
 
 ---
 
@@ -177,7 +187,7 @@ vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE")
 {
   "name": "kcenon-common-system",
   "version-semver": "0.2.0",
-  "description": "High-performance C++20 foundation library providing Result<T> pattern, interfaces, and common utilities",
+  "description": "C++20 foundation library providing Result<T> pattern, interfaces, and common utilities",
   "homepage": "https://github.com/kcenon/common_system",
   "license": "BSD-3-Clause",
   "supports": "!(uwp | xbox)",
@@ -384,21 +394,11 @@ Microsoft reviewers will verify the following. Ensure these are addressed before
 
 Submit ports in **dependency tier order** to avoid dangling dependencies:
 
-```
-Tier 0: kcenon-common-system          (no kcenon deps)
-     ↓
-Tier 1: kcenon-thread-system          (depends on common)
-        kcenon-container-system        (depends on common)
-     ↓
-Tier 2: kcenon-logger-system          (depends on common)
-     ↓
-Tier 3: kcenon-monitoring-system      (depends on common, thread)
-        kcenon-database-system         (depends on common)
-     ↓
-Tier 4: kcenon-network-system         (depends on common, thread)
-     ↓
-Tier 5: kcenon-pacs-system            (depends on common, container, logger, network, thread)
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/diagrams/official-registry-tier-dag-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/diagrams/official-registry-tier-dag.svg">
+  <img src="./assets/diagrams/official-registry-tier-dag.svg" alt="Official vcpkg registry submission order tier DAG from Tier 0 to Tier 5">
+</picture>
 
 Each tier's PR should only be submitted after the previous tier's ports are merged.
 
@@ -428,19 +428,11 @@ When adapting portfiles from the custom registry for the official registry:
 
 After publishing to the official registry:
 
-```
-Custom Registry (kcenon/vcpkg-registry)
-├── Rapid iteration on port changes
-├── Pre-release / development versions
-├── Internal CI validation
-└── Sync to official on stable releases
-
-Official Registry (microsoft/vcpkg)
-├── Stable, production-ready versions
-├── Global discoverability
-├── Microsoft CI on all triplets
-└── Community maintenance support
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/diagrams/dual-registry-strategy-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/diagrams/dual-registry-strategy.svg">
+  <img src="./assets/diagrams/dual-registry-strategy.svg" alt="Dual registry strategy comparing custom Git registry and official microsoft/vcpkg workflows">
+</picture>
 
 Workflow:
 1. Develop and test port changes in the custom registry
