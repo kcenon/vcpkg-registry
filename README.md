@@ -4,6 +4,11 @@
 
 Public vcpkg custom registry for the kcenon C++20 ecosystem packages.
 
+**Language:** **English** | [한국어](README.kr.md)
+
+[![Validate Registry](https://github.com/kcenon/vcpkg-registry/actions/workflows/validate-registry.yml/badge.svg)](https://github.com/kcenon/vcpkg-registry/actions/workflows/validate-registry.yml)
+[![E2E Port Validation](https://github.com/kcenon/vcpkg-registry/actions/workflows/validate-e2e.yml/badge.svg)](https://github.com/kcenon/vcpkg-registry/actions/workflows/validate-e2e.yml)
+
 ## Available Ports
 
 Generated with `python3 scripts/port_table.py` from `versions/baseline.json` and
@@ -29,12 +34,18 @@ not in this registry.
 ## Ecosystem Scope
 
 This registry hosts the **Core 8** C++20 packages of the 14-repository kcenon ecosystem.
-The remaining 4 C++20 repositories ([messaging_system](https://github.com/kcenon/messaging_system)
-[`experimental`], [file_trans_system](https://github.com/kcenon/file_trans_system),
-[pacs_bridge](https://github.com/kcenon/pacs_bridge), and
-[dicom_viewer](https://github.com/kcenon/dicom_viewer)) are not yet published in this registry
+The remaining 4 library and application repositories — [messaging_system](https://github.com/kcenon/messaging_system)
+(`C++20`, `experimental`), [file_trans_system](https://github.com/kcenon/file_trans_system) (`C++20`),
+[pacs_bridge](https://github.com/kcenon/pacs_bridge) (`C++23`), and
+[dicom_viewer](https://github.com/kcenon/dicom_viewer) (`C++23`) — are not yet published in this registry
 and are consumed via CMake / `FetchContent`; [dcmtk-docker](https://github.com/kcenon/dcmtk-docker)
 is a standalone Docker integration test peer.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/diagrams/ecosystem-self-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/diagrams/ecosystem-self.svg">
+  <img src="docs/assets/diagrams/ecosystem-self.svg" alt="kcenon 14-repository ecosystem topology highlighting vcpkg-registry">
+</picture>
 
 See [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md) and
 [kcenon Ecosystem Overview](https://github.com/kcenon/common_system/blob/main/docs/ECOSYSTEM_OVERVIEW.md)
@@ -43,15 +54,10 @@ for the complete 14-repository catalog, dependency graph, and baseline matrix.
 ## Dependency Graph
 
 Derived from `ports/*/vcpkg.json` and documented in [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md):
-
-```
-Tier 0: common-system
-Tier 1: thread-system, container-system
-Tier 2: logger-system
-Tier 3: monitoring-system, database-system
-Tier 4: network-system
-Tier 5: pacs-system
-```
+Tier 0 (`common-system`) -> Tier 1 (`thread-system`, `container-system`) ->
+Tier 2 (`logger-system`) -> Tier 3 (`monitoring-system`, `database-system`) ->
+Tier 4 (`network-system`) -> Tier 5 (`pacs-system`). See the Strategy B and tier
+diagram under [Port Management Strategy](#port-management-strategy).
 
 ## Consumer Setup
 
@@ -96,16 +102,11 @@ repository maintains its own portfile locally and syncs to this registry on rele
 
 ### How It Works
 
-```
-Source Repo (e.g., common_system)          vcpkg-registry
-┌─────────────────────────────┐            ┌──────────────────────┐
-│ vcpkg-ports/                │   sync     │ ports/               │
-│   kcenon-common-system/     │ ────────── │   kcenon-common-     │
-│     portfile.cmake          │  on release│   system/            │
-│     vcpkg.json              │            │     portfile.cmake   │
-└─────────────────────────────┘            │     vcpkg.json       │
-                                           └──────────────────────┘
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/diagrams/registry-sync-workflow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/diagrams/registry-sync-workflow.svg">
+  <img src="docs/assets/diagrams/registry-sync-workflow.svg" alt="Strategy B local portfile sync workflow and Core 8 dependency tier hierarchy">
+</picture>
 
 ### Benefits
 
@@ -258,6 +259,15 @@ After CTest passes, run the same command without `--prepare` to check pkg-config
 and both negative controls. Use the platform triplet in the matrix above;
 Windows also needs an MSVC developer shell and pkgconf (the workflow pins its
 installer and checksum).
+
+## Documentation & Changelog
+
+- [Documentation Index](docs/README.md) — SSOT catalog (`VCP-*`) of active registry documentation
+- [Ecosystem Integration](docs/ECOSYSTEM.md) — 14-repository catalog and Core 8 baseline matrix
+- [Publishing to Official vcpkg Registry](docs/PUBLISHING_TO_OFFICIAL_REGISTRY.md) — `microsoft/vcpkg` submission guide
+- [README Policy](docs/README_POLICY.md) — landing-page lint rules and evidence constraints
+- [Repository Guide (CLAUDE.md)](CLAUDE.md) — layout, invariants, and local validation commands
+- [Changelog](CHANGELOG.md) — registry history and maintenance updates
 
 ## License
 
