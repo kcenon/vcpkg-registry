@@ -112,14 +112,34 @@ builtin 기준선 `b02e341c927f16d991edbd915d8ea43eac52096c`를 사용하세요.
 - **가시성 확보**: 저장소를 전환하지 않고도 전체 패키징 구성을 확인
 - **단일 배포 창구**: 소비자는 항상 이 레지스트리에서 정규 패키지를 설치
 
+### 로컬 포트파일 위치
+
+각 원본 시스템 저장소는 다음 경로에 자체 포트 정의를 유지합니다:
+
+```
+{repo}/vcpkg-ports/kcenon-{name}/
+  ├── portfile.cmake
+  └── vcpkg.json
+```
+
 ### 포트 업데이트 절차
 
-1. 원본 시스템 저장소에서 소스 변경 수행 (`{repo}/vcpkg-ports/kcenon-{name}/`)
-2. 필요 시 `portfile.cmake` 및 `vcpkg.json`을 소스와 함께 커밋
-3. 태그 릴리스 시 이 레지스트리로 동기화:
+1. 원본 시스템 저장소에서 소스 변경 수행
+2. 필요 시 `vcpkg-ports/kcenon-{name}/portfile.cmake` 및 `vcpkg.json` 갱신
+3. 소스와 포트 변경을 함께 커밋
+4. 태그 릴리스 시 이 레지스트리로 동기화:
    - 갱신된 파일을 `ports/kcenon-{name}/`으로 복사
-   - 릴리스 아카이브와 일치하도록 `portfile.cmake`의 `SHA512` 해시 및 버전 갱신
-   - `vcpkg x-add-version --all` 실행 후 `versions/` 및 포트 변경 커밋
+   - 릴리스 아카이브와 일치하도록 `portfile.cmake`의 `SHA512` 해시 갱신
+   - `vcpkg x-add-version --all` 실행으로 버전 데이터베이스 갱신
+   - 버전 데이터베이스 변경 커밋
+
+### 새 포트 버전 추가 (레지스트리 측)
+
+1. 원본 저장소의 `vcpkg-ports/` 디렉터리에서 포트 파일 복사
+2. `portfile.cmake`의 `SHA512` 해시와 버전 갱신
+3. 포트 변경 커밋
+4. `vcpkg x-add-version --all` 실행으로 버전 데이터베이스 갱신
+5. 버전 데이터베이스 변경 커밋
 
 ## 종단간(E2E) 검증
 
@@ -127,6 +147,15 @@ builtin 기준선 `b02e341c927f16d991edbd915d8ea43eac52096c`를 사용하세요.
 매일 `03:17 UTC` 예약 실행이 바이너리 캐시를 끈 상태(`VCPKG_BINARY_SOURCES: clear`)로 모든
 아카이브를 다시 내려받아 SHA512 체크섬, CMake `find_package(<port> CONFIG REQUIRED)`, 링크 및
 바이너리 실행을 재검증합니다.
+
+### 검증 절차
+
+CI 파이프라인은 각 포트에 대해 다음 4단계를 수행합니다:
+
+1. **vcpkg 설치** -- 테스트 대상 커밋의 원격 Git 레지스트리를 통해 설치
+2. **CMake 구성** -- 최소 C++20 테스트 프로젝트에서 `find_package(<port> CONFIG REQUIRED)` 실행
+3. **CMake 빌드** -- 설치된 포트를 대상으로 테스트 프로젝트 컴파일 및 링크
+4. **바이너리 실행** -- 생성된 바이너리를 실행해 런타임 헤더 및 심볼 해석 확인
 
 ### 플랫폼 매트릭스
 
