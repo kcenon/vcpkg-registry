@@ -19,11 +19,11 @@ A consumer resolves `<version>#<port-version>`, for example `0.3.2#3`.
 |---------|---------|--------------|-------------|
 | kcenon-common-system | 0.2.0 | 3 | C++20 foundation library providing Result<T> pattern, interfaces, and common utilities |
 | kcenon-thread-system | 0.3.2 | 3 | C++20 multithreading framework with lock-free queues and adaptive optimization |
-| kcenon-logger-system | 0.1.3 | 11 | C++20 async logging framework with pluggable writers, encryption, and modular architecture |
+| kcenon-logger-system | 0.1.3 | 12 | C++20 async logging framework with pluggable writers, encryption, and modular architecture |
 | kcenon-container-system | 1.0.0 | 2 | Advanced C++20 Container System with Thread-Safe Operations and Messaging Integration |
 | kcenon-monitoring-system | 0.1.0 | 8 | C++20 monitoring system with metrics collection, distributed tracing, and container monitoring |
 | kcenon-database-system | 0.1.1 | 4 | Pure, lightweight C++20 Core DAL library with unified access to PostgreSQL, SQLite, MongoDB, and Redis |
-| kcenon-network-system | 0.1.1 | 10 | Modern C++20 async network library with TCP/UDP, HTTP/1.1, WebSocket, and TLS 1.3 support |
+| kcenon-network-system | 0.1.1 | 11 | Modern C++20 async network library with TCP/UDP, HTTP/1.1, WebSocket, and TLS 1.3 support |
 | kcenon-pacs-system | 0.1.0 | 12 | Modern C++20 PACS (Picture Archiving and Communication System) built on the kcenon ecosystem |
 
 Versions and port-versions match `versions/baseline.json`. Benchmark measurements are
@@ -93,7 +93,7 @@ use builtin baseline `b02e341c927f16d991edbd915d8ea43eac52096c`.
 The older tool checkout at that baseline requests an expired MSYS2 runtime
 archive; changing only a manifest baseline does not replace those helpers.
 The E2E workflow uses an external manifest with a Git registry baseline and reference set to the tested commit,
-fresh downloads, and binary caching disabled on all 21 existing matrix jobs.
+fresh downloads, and binary caching disabled on all 23 existing matrix jobs.
 
 ## Port Management Strategy
 
@@ -172,10 +172,9 @@ For each port the CI pipeline performs four steps:
 | macOS (latest) | `arm64-osx` |
 | Windows (latest) | `x64-windows` |
 
-This produces **21 jobs** per run (8 ports x 3 platforms, minus 3 Windows exclusions).
-Three ports -- `kcenon-logger-system`, `kcenon-network-system`, and `kcenon-pacs-system`
--- are excluded from the Windows matrix due to upstream library linker errors that are
-outside the scope of this registry to fix.
+This produces **23 jobs** per run (8 ports x 3 platforms, minus 1 Windows exclusion).
+`kcenon-pacs-system` is excluded from the Windows matrix due to upstream Windows
+build issues outside the scope of this registry to fix.
 
 ### Test Projects
 

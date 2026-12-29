@@ -19,11 +19,11 @@ kcenon C++20 생태계 패키지를 위한 공개 vcpkg 커스텀 Git 레지스�
 |--------|------|--------------|------|
 | kcenon-common-system | 0.2.0 | 3 | `Result<T>` 패턴, 공통 인터페이스, 유틸리티를 제공하는 C++20 기반 라이브러리 |
 | kcenon-thread-system | 0.3.2 | 3 | 락프리 큐와 적응형 최적화를 지원하는 C++20 멀티스레딩 프레임워크 |
-| kcenon-logger-system | 0.1.3 | 11 | 플러그인 작성기, 암호화, 모듈 아키텍처를 지원하는 C++20 비동기 로깅 프레임워크 |
+| kcenon-logger-system | 0.1.3 | 12 | 플러그인 작성기, 암호화, 모듈 아키텍처를 지원하는 C++20 비동기 로깅 프레임워크 |
 | kcenon-container-system | 1.0.0 | 2 | 스레드 안전 연산과 메시징 연동을 제공하는 C++20 컨테이너 시스템 |
 | kcenon-monitoring-system | 0.1.0 | 8 | 메트릭 수집, 분산 추적, 컨테이너 모니터링을 제공하는 C++20 모니터링 시스템 |
 | kcenon-database-system | 0.1.1 | 4 | PostgreSQL, SQLite, MongoDB, Redis 통합 접근을 제공하는 C++20 Core DAL 라이브러리 |
-| kcenon-network-system | 0.1.1 | 10 | TCP/UDP, HTTP/1.1, WebSocket, TLS 1.3을 지원하는 C++20 비동기 네트워크 라이브러리 |
+| kcenon-network-system | 0.1.1 | 11 | TCP/UDP, HTTP/1.1, WebSocket, TLS 1.3을 지원하는 C++20 비동기 네트워크 라이브러리 |
 | kcenon-pacs-system | 0.1.0 | 12 | kcenon 생태계 기반의 C++20 PACS(Picture Archiving and Communication System) |
 
 버전과 port-version은 `versions/baseline.json`과 일치합니다. 벤치마크 측정 결과는
@@ -90,7 +90,7 @@ vcpkg 체크아웃은 builtin 기준선과 별도로 다운로드 도구를 제�
 builtin 기준선 `b02e341c927f16d991edbd915d8ea43eac52096c`를 사용하세요.
 해당 기준선의 이전 도구 체크아웃은 만료된 MSYS2 런타임 아카이브를 요청하며, 매니페스트 기준선만
 변경해서는 도우미 스크립트가 교체되지 않습니다. E2E 워크플로는 외부 매니페스트에서 Git 레지스트리
-기준선과 참조를 테스트 커밋으로 지정하며, 21개 매트릭스 작업 전체에서 바이너리 캐시 없이 새로 다운로드합니다.
+기준선과 참조를 테스트 커밋으로 지정하며, 23개 매트릭스 작업 전체에서 바이너리 캐시 없이 새로 다운로드합니다.
 
 ## 포트 관리 전략
 
@@ -165,9 +165,9 @@ CI 파이프라인은 각 포트에 대해 다음 4단계를 수행합니다:
 | macOS (latest) | `arm64-osx` |
 | Windows (latest) | `x64-windows` |
 
-실행당 **21개 작업**(8개 포트 x 3개 플랫폼 - Windows 제외 3개)이 수행됩니다.
-`kcenon-logger-system`, `kcenon-network-system`, `kcenon-pacs-system`은 이 레지스트리 범위 밖의
-상위 라이브러리 링커 오류로 인해 Windows 매트릭스에서 제외됩니다.
+실행당 **23개 작업**(8개 포트 x 3개 플랫폼 - Windows 제외 1개)이 수행됩니다.
+`kcenon-pacs-system`은 이 레지스트리 범위 밖의 상위 Windows 빌드 오류로 인해
+Windows 매트릭스에서 제외됩니다.
 
 ### 테스트 프로젝트
 
