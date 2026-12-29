@@ -4,7 +4,7 @@
 
 Public rolling vcpkg custom Git registry (`BSD-3-Clause`) publishing the **Core 8** C++20
 libraries of the 14-repository kcenon ecosystem with automated structural validation and
-21-job cross-platform end-to-end consumer verification.
+23-job cross-platform end-to-end consumer verification.
 
 ## Repository Structure
 
@@ -30,7 +30,7 @@ docs/
   assets/diagrams/        - Light/dark declarative SVGs (ecosystem-self, workflows, DAGs)
 .github/workflows/
   validate-registry.yml   - Port structure, JSON validity, git-tree SHAs, port_table check
-  validate-e2e.yml        - 21-job E2E matrix (Ubuntu 24.04, macOS, Windows; no binary cache)
+  validate-e2e.yml        - 23-job E2E matrix (Ubuntu 24.04, macOS, Windows; no binary cache)
   doc-audit.yml           - Reusable documentation audit, diagram lint, and README policy check
 ```
 
@@ -41,10 +41,10 @@ docs/
 | 0 | `kcenon-common-system` | `0.2.0#3` | `kcenon/common_system` |
 | 1 | `kcenon-thread-system` | `0.3.2#3` | `kcenon/thread_system` |
 | 1 | `kcenon-container-system` | `1.0.0#2` | `kcenon/container_system` |
-| 2 | `kcenon-logger-system` | `0.1.3#11` | `kcenon/logger_system` |
+| 2 | `kcenon-logger-system` | `0.1.3#12` | `kcenon/logger_system` |
 | 3 | `kcenon-monitoring-system` | `0.1.0#8` | `kcenon/monitoring_system` |
 | 3 | `kcenon-database-system` | `0.1.1#4` | `kcenon/database_system` |
-| 4 | `kcenon-network-system` | `0.1.1#10` | `kcenon/network_system` |
+| 4 | `kcenon-network-system` | `0.1.1#11` | `kcenon/network_system` |
 | 5 | `kcenon-pacs-system` | `0.1.0#12` | `kcenon/pacs_system` |
 
 ## Local Verification Commands
@@ -85,9 +85,8 @@ baseline `b02e341c927f16d991edbd915d8ea43eac52096c` and `VCPKG_BINARY_SOURCES=cl
 - **Strategy B (Local + Registry Sync)**: Canonical port definitions originate in each source
   repository under `{repo}/vcpkg-ports/kcenon-{name}/` and are synced here on tagged release
   with updated archive `SHA512` hashes.
-- **E2E matrix exclusions**: `validate-e2e.yml` runs 21 jobs (`8 ports x 3 platforms` minus 3
-  Windows exclusions for `kcenon-logger-system`, `kcenon-network-system`, and
-  `kcenon-pacs-system` due to upstream Windows linker errors).
+- **E2E matrix exclusions**: `validate-e2e.yml` runs 23 jobs (`8 ports x 3 platforms` minus 1
+  Windows exclusion for `kcenon-pacs-system` due to upstream Windows build issues).
 - **Thread ABI & ASan verification**: `kcenon-thread-system` (`0.3.2#3`) verifies
   `compile_commands.json` feature parity, CMake + `pkg-config` consumers against the
   `common_system` worker contract (`4aa24d2650c1d3d8446f7e9f681824bec12b5112`),

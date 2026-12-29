@@ -31,10 +31,10 @@ This registry distributes the Core 8 C++20 repositories matching `versions/basel
 | 0 | `kcenon-common-system` | `0.2.0#3` | [common_system](https://github.com/kcenon/common_system) |
 | 1 | `kcenon-thread-system` | `0.3.2#3` | [thread_system](https://github.com/kcenon/thread_system) |
 | 1 | `kcenon-container-system` | `1.0.0#2` | [container_system](https://github.com/kcenon/container_system) |
-| 2 | `kcenon-logger-system` | `0.1.3#11` | [logger_system](https://github.com/kcenon/logger_system) |
+| 2 | `kcenon-logger-system` | `0.1.3#12` | [logger_system](https://github.com/kcenon/logger_system) |
 | 3 | `kcenon-monitoring-system` | `0.1.0#8` | [monitoring_system](https://github.com/kcenon/monitoring_system) |
 | 3 | `kcenon-database-system` | `0.1.1#4` | [database_system](https://github.com/kcenon/database_system) |
-| 4 | `kcenon-network-system` | `0.1.1#10` | [network_system](https://github.com/kcenon/network_system) |
+| 4 | `kcenon-network-system` | `0.1.1#11` | [network_system](https://github.com/kcenon/network_system) |
 | 5 | `kcenon-pacs-system` | `0.1.0#12` | [pacs_system](https://github.com/kcenon/pacs_system) |
 
 ## Repositories Outside This Registry
