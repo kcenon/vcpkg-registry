@@ -1,0 +1,69 @@
+# Reviewed shell steps for isolated local macOS arm64 verification.
+jobs:
+  e2e:
+    steps:
+      - name: Record macOS arm64 toolchain metadata
+        run: |
+          set -euo pipefail
+          sw_vers
+          clang++ --version | head -n 1
+          cmake --version | head -n 1
+          pkg-config --version
+
+      - name: Checkout pinned vcpkg tools and common_system contract
+        run: |
+          set -euo pipefail
+          export REGISTRY_COMMIT="$(git rev-parse HEAD^2 2>/dev/null || git rev-parse HEAD)"
+          rm -rf "$RUNNER_TEMP/vcpkg" "$RUNNER_TEMP/common-contract"
+          git clone --filter=blob:none --no-tags https://github.com/microsoft/vcpkg.git "$RUNNER_TEMP/vcpkg"
+          git -C "$RUNNER_TEMP/vcpkg" checkout --detach 2200159cd465157f20133e363e4604ac4d68181b
+          "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
+          git init -q "$RUNNER_TEMP/common-contract"
+          git -C "$RUNNER_TEMP/common-contract" fetch --no-tags --depth=1 https://github.com/kcenon/common_system.git 4aa24d2650c1d3d8446f7e9f681824bec12b5112
+          git -C "$RUNNER_TEMP/common-contract" checkout --detach FETCH_HEAD
+
+      - name: Verify arm64-osx port archives and consumer builds from fresh downloads
+        run: |
+          set -euo pipefail
+          export REGISTRY_COMMIT="$(git rev-parse HEAD^2 2>/dev/null || git rev-parse HEAD)"
+          export VCPKG_ROOT="$RUNNER_TEMP/vcpkg"
+          export VCPKG_BUILTIN_BASELINE="b02e341c927f16d991edbd915d8ea43eac52096c"
+          export VCPKG_DOWNLOADS="$RUNNER_TEMP/fresh-downloads"
+          export VCPKG_DEFAULT_BINARY_CACHE="$RUNNER_TEMP/run-bincache"
+          export VCPKG_BINARY_SOURCES="clear;files,$VCPKG_DEFAULT_BINARY_CACHE,readwrite"
+          export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+          export MACOSX_DEPLOYMENT_TARGET="$(sw_vers -productVersion)"
+          export COMMON_CONTRACT="$RUNNER_TEMP/common-contract/scripts/ecosystem_build.py"
+          mkdir -p "$VCPKG_DOWNLOADS" "$VCPKG_DEFAULT_BINARY_CACHE"
+          for port in \
+            kcenon-common-system \
+            kcenon-thread-system \
+            kcenon-container-system \
+            kcenon-logger-system \
+            kcenon-monitoring-system \
+            kcenon-network-system \
+            kcenon-database-system \
+            kcenon-pacs-system; do
+            echo "=== E2E arm64-osx: ${port} ==="
+            CONSUMER_ROOT="$RUNNER_TEMP/consumer-${port}"
+            rm -rf "$CONSUMER_ROOT"
+            PORT="$port" python3 scripts/create_e2e_consumer.py "$CONSUMER_ROOT"
+            "$VCPKG_ROOT/vcpkg" install \
+              --x-manifest-root="$CONSUMER_ROOT" \
+              --triplet=arm64-osx \
+              --x-install-root="$CONSUMER_ROOT/vcpkg_installed"
+            if [ "$port" = "kcenon-thread-system" ]; then
+              python3 scripts/verify_thread_package.py --prepare \
+                --consumer "$CONSUMER_ROOT" --vcpkg "$VCPKG_ROOT" --triplet arm64-osx
+            fi
+            cmake -B "$CONSUMER_ROOT/build" -S "$CONSUMER_ROOT" \
+              -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+              -DVCPKG_TARGET_TRIPLET=arm64-osx \
+              -DVCPKG_INSTALLED_DIR="$CONSUMER_ROOT/vcpkg_installed"
+            cmake --build "$CONSUMER_ROOT/build" --config Release -j"$(sysctl -n hw.ncpu)"
+            ctest --test-dir "$CONSUMER_ROOT/build" --build-config Release --output-on-failure --no-tests=error
+            if [ "$port" = "kcenon-thread-system" ]; then
+              python3 scripts/verify_thread_package.py \
+                --consumer "$CONSUMER_ROOT" --vcpkg "$VCPKG_ROOT" --triplet arm64-osx
+            fi
+          done
