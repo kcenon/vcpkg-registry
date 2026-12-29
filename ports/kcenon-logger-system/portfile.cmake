@@ -7,6 +7,8 @@ vcpkg_from_github(
     REF "v${VERSION}"
     SHA512 7b20343871f2b21f03963485d9a75ef0bff743439799e4a71f96b6abc7336ac97a734f53f30b45685d5c24c8b1a7a2b3e71d7a9705369e670d8d857391a1734c
     HEAD_REF main
+    PATCHES
+        fix-encryption-disabled-build.patch
 )
 
 # Feature-based options

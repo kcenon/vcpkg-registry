@@ -1,0 +1,105 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1f8febd..54441b7 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -454,7 +454,11 @@ if(EXISTS ${LOGGER_INCLUDE_DIR}/kcenon/logger AND EXISTS ${LOGGER_SOURCE_DIR})
+             find_package(OpenSSL QUIET)
+             if(OpenSSL_FOUND)
+                 target_link_libraries(LoggerSystem PUBLIC OpenSSL::SSL OpenSSL::Crypto)
+-                target_compile_definitions(LoggerSystem PUBLIC LOGGER_HAS_OPENSSL=1)
++                target_compile_definitions(LoggerSystem PUBLIC
++                    LOGGER_HAS_OPENSSL=1
++                    LOGGER_HAS_ENCRYPTION=1
++                    LOGGER_USE_ENCRYPTION=1
++                )
+                 message(STATUS "Logger System: OpenSSL linked for encryption support (${OPENSSL_VERSION})")
+             else()
+                 message(WARNING "Logger System: LOGGER_USE_ENCRYPTION=ON but OpenSSL not found, encryption features disabled")
+diff --git a/include/kcenon/logger/builders/writer_builder.h b/include/kcenon/logger/builders/writer_builder.h
+index e3cb42b..b2ea31f 100644
+--- a/include/kcenon/logger/builders/writer_builder.h
++++ b/include/kcenon/logger/builders/writer_builder.h
+@@ -213,6 +213,7 @@ public:
+     writer_builder& buffered(std::size_t max_entries = 100,
+                              std::chrono::milliseconds flush_interval = std::chrono::milliseconds(5000));
+ 
++#if defined(LOGGER_USE_ENCRYPTION) || defined(LOGGER_HAS_ENCRYPTION)
+     /**
+      * @brief Add encryption decorator
+      *
+@@ -227,6 +228,7 @@ public:
+      * @since 4.1.0
+      */
+     writer_builder& encrypted(security::secure_key key);
++#endif
+ 
+     /**
+      * @brief Add filtering decorator
+diff --git a/include/kcenon/logger/security/audit_logger.h b/include/kcenon/logger/security/audit_logger.h
+index 908d40c..48ee209 100644
+--- a/include/kcenon/logger/security/audit_logger.h
++++ b/include/kcenon/logger/security/audit_logger.h
+@@ -18,7 +18,7 @@ All rights reserved.
+ #include <ctime>
+ 
+ // OpenSSL 3.x+ for HMAC via EVP_MAC API (optional, fallback to simple hash)
+-#if __has_include(<openssl/hmac.h>)
++#if defined(LOGGER_HAS_OPENSSL) && __has_include(<openssl/hmac.h>)
+ #include <openssl/hmac.h>
+ #include <openssl/evp.h>
+ #include <openssl/core_names.h>
+diff --git a/include/kcenon/logger/security/secure_key_storage.h b/include/kcenon/logger/security/secure_key_storage.h
+index 521cc48..96582cc 100644
+--- a/include/kcenon/logger/security/secure_key_storage.h
++++ b/include/kcenon/logger/security/secure_key_storage.h
+@@ -16,7 +16,7 @@ All rights reserved.
+ #include <random>
+ 
+ // OpenSSL 3.x+ for secure memory cleanup (optional, fallback to manual zeroing)
+-#if __has_include(<openssl/rand.h>)
++#if defined(LOGGER_HAS_OPENSSL) && __has_include(<openssl/rand.h>)
+ #include <openssl/rand.h>
+ #include <openssl/crypto.h>
+ #include <openssl/opensslv.h>
+diff --git a/include/kcenon/logger/writers/encrypted_writer.h b/include/kcenon/logger/writers/encrypted_writer.h
+index d8853e6..26ab89b 100644
+--- a/include/kcenon/logger/writers/encrypted_writer.h
++++ b/include/kcenon/logger/writers/encrypted_writer.h
+@@ -84,7 +84,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ #include <functional>
+ 
+ // OpenSSL for AES-GCM encryption
+-#if __has_include(<openssl/evp.h>)
++#if (defined(LOGGER_HAS_ENCRYPTION) || defined(LOGGER_USE_ENCRYPTION) || defined(LOGGER_HAS_OPENSSL)) && __has_include(<openssl/evp.h>)
+ #include <openssl/evp.h>
+ #include <openssl/rand.h>
+ #include <openssl/err.h>
+diff --git a/src/impl/builders/writer_builder.cpp b/src/impl/builders/writer_builder.cpp
+index c4c9f2e..d3a485d 100644
+--- a/src/impl/builders/writer_builder.cpp
++++ b/src/impl/builders/writer_builder.cpp
+@@ -45,7 +45,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ #include <kcenon/logger/writers/buffered_writer.h>
+ #include <kcenon/logger/writers/filtered_writer.h>
+ #include <kcenon/logger/writers/formatted_writer.h>
++#if defined(LOGGER_USE_ENCRYPTION) || defined(LOGGER_HAS_ENCRYPTION)
+ #include <kcenon/logger/writers/encrypted_writer.h>
++#endif
+ 
+ #include <stdexcept>
+ 
+@@ -94,12 +96,14 @@ writer_builder& writer_builder::buffered(std::size_t max_entries,
+     return *this;
+ }
+ 
++#if defined(LOGGER_USE_ENCRYPTION) || defined(LOGGER_HAS_ENCRYPTION)
+ writer_builder& writer_builder::encrypted(security::secure_key key) {
+     ensure_core_writer();
+     encryption_config config(encryption_algorithm::aes_256_gcm, std::move(key));
+     writer_ = std::make_unique<encrypted_writer>(std::move(writer_), std::move(config));
+     return *this;
+ }
++#endif
+ 
+ writer_builder& writer_builder::filtered(std::unique_ptr<log_filter_interface> filter) {
+     ensure_core_writer();
