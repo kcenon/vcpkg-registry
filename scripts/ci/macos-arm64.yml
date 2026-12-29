@@ -15,9 +15,8 @@ jobs:
           set -euo pipefail
           export REGISTRY_COMMIT="$(git rev-parse HEAD^2 2>/dev/null || git rev-parse HEAD)"
           rm -rf "$RUNNER_TEMP/vcpkg" "$RUNNER_TEMP/common-contract"
-          git init -q "$RUNNER_TEMP/vcpkg"
-          git -C "$RUNNER_TEMP/vcpkg" fetch --no-tags --depth=1 https://github.com/microsoft/vcpkg.git 2200159cd465157f20133e363e4604ac4d68181b
-          git -C "$RUNNER_TEMP/vcpkg" checkout --detach FETCH_HEAD
+          git clone --filter=blob:none --no-tags https://github.com/microsoft/vcpkg.git "$RUNNER_TEMP/vcpkg"
+          git -C "$RUNNER_TEMP/vcpkg" checkout --detach 2200159cd465157f20133e363e4604ac4d68181b
           "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
           git init -q "$RUNNER_TEMP/common-contract"
           git -C "$RUNNER_TEMP/common-contract" fetch --no-tags --depth=1 https://github.com/kcenon/common_system.git 4aa24d2650c1d3d8446f7e9f681824bec12b5112
@@ -32,6 +31,7 @@ jobs:
           export VCPKG_DOWNLOADS="$RUNNER_TEMP/fresh-downloads"
           export VCPKG_DEFAULT_BINARY_CACHE="$RUNNER_TEMP/run-bincache"
           export VCPKG_BINARY_SOURCES="clear;files,$VCPKG_DEFAULT_BINARY_CACHE,readwrite"
+          export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
           export MACOSX_DEPLOYMENT_TARGET="$(sw_vers -productVersion)"
           export COMMON_CONTRACT="$RUNNER_TEMP/common-contract/scripts/ecosystem_build.py"
           mkdir -p "$VCPKG_DOWNLOADS" "$VCPKG_DEFAULT_BINARY_CACHE"
