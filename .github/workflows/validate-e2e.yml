@@ -35,7 +35,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-latest, windows-latest]
+        # macOS arm64 E2E validation runs via local-macos.yml and scripts/ci/macos-arm64.yml.
+        os: [ubuntu-24.04, windows-latest]
         port:
           - kcenon-common-system
           - kcenon-thread-system
