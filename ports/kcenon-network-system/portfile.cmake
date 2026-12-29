@@ -1,6 +1,9 @@
 # kcenon-network-system portfile
 # Modern C++20 async network library with TCP/UDP, HTTP/1.1, WebSocket, and TLS 1.3
 
+# Upstream v0.1.1 targets lack DLL export declarations on Windows.
+vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
+
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO kcenon/network_system
@@ -17,6 +20,7 @@ vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     OPTIONS
+        -DBUILD_SHARED_LIBS=OFF
         -DBUILD_TESTS=OFF
         -DBUILD_SAMPLES=OFF
         -DBUILD_WEBSOCKET_SUPPORT=ON
