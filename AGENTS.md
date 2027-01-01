@@ -38,7 +38,7 @@ docs/
 
 | Tier | Package | Baseline | Source Repository |
 |------|---------|----------|-------------------|
-| 0 | `kcenon-common-system` | `0.2.0#3` | `kcenon/common_system` |
+| 0 | `kcenon-common-system` | `2.0.0#0` | `kcenon/common_system` |
 | 1 | `kcenon-thread-system` | `0.3.2#3` | `kcenon/thread_system` |
 | 1 | `kcenon-container-system` | `1.0.0#2` | `kcenon/container_system` |
 | 2 | `kcenon-logger-system` | `0.1.3#12` | `kcenon/logger_system` |
