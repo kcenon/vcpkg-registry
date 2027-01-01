@@ -28,7 +28,7 @@ This registry distributes the Core 8 C++20 repositories matching `versions/basel
 
 | Tier | vcpkg Port | Baseline Version | Source Repository |
 |------|------------|------------------|-------------------|
-| 0 | `kcenon-common-system` | `0.2.0#3` | [common_system](https://github.com/kcenon/common_system) |
+| 0 | `kcenon-common-system` | `2.0.0#0` | [common_system](https://github.com/kcenon/common_system) |
 | 1 | `kcenon-thread-system` | `0.3.2#3` | [thread_system](https://github.com/kcenon/thread_system) |
 | 1 | `kcenon-container-system` | `1.0.0#2` | [container_system](https://github.com/kcenon/container_system) |
 | 2 | `kcenon-logger-system` | `0.1.3#12` | [logger_system](https://github.com/kcenon/logger_system) |
