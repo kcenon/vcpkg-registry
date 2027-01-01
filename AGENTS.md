@@ -39,8 +39,8 @@ docs/
 | Tier | Package | Baseline | Source Repository |
 |------|---------|----------|-------------------|
 | 0 | `kcenon-common-system` | `2.0.0#0` | `kcenon/common_system` |
-| 1 | `kcenon-thread-system` | `0.3.2#3` | `kcenon/thread_system` |
-| 1 | `kcenon-container-system` | `1.0.0#2` | `kcenon/container_system` |
+| 1 | `kcenon-thread-system` | `2.0.0#0` | `kcenon/thread_system` |
+| 1 | `kcenon-container-system` | `2.0.0#0` | `kcenon/container_system` |
 | 2 | `kcenon-logger-system` | `0.1.3#12` | `kcenon/logger_system` |
 | 3 | `kcenon-monitoring-system` | `0.1.0#8` | `kcenon/monitoring_system` |
 | 3 | `kcenon-database-system` | `0.1.1#4` | `kcenon/database_system` |
@@ -87,7 +87,7 @@ baseline `b02e341c927f16d991edbd915d8ea43eac52096c` and `VCPKG_BINARY_SOURCES=cl
   with updated archive `SHA512` hashes.
 - **E2E matrix exclusions**: `validate-e2e.yml` runs 23 jobs (`8 ports x 3 platforms` minus 1
   Windows exclusion for `kcenon-pacs-system` due to upstream Windows build issues).
-- **Thread ABI & ASan verification**: `kcenon-thread-system` (`0.3.2#3`) verifies
+- **Thread ABI & ASan verification**: `kcenon-thread-system` (`2.0.0#0`) verifies
   `compile_commands.json` feature parity, CMake + `pkg-config` consumers against the
   `common_system` worker contract (`4aa24d2650c1d3d8446f7e9f681824bec12b5112`),
   `x64-windows-asan` instrumentation, and deliberate `USE_STD_JTHREAD` mismatch rejection.

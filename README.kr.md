@@ -18,9 +18,9 @@ kcenon C++20 생태계 패키지를 위한 공개 vcpkg 커스텀 Git 레지스�
 | 패키지 | 버전 | Port version | 설명 |
 |--------|------|--------------|------|
 | kcenon-common-system | 2.0.0 | 0 | `Result<T>` 패턴, 공통 인터페이스, 유틸리티를 제공하는 C++20 기반 라이브러리 |
-| kcenon-thread-system | 0.3.2 | 3 | 락프리 큐와 적응형 최적화를 지원하는 C++20 멀티스레딩 프레임워크 |
+| kcenon-thread-system | 2.0.0 | 0 | 락프리 큐와 적응형 최적화를 지원하는 C++20 멀티스레딩 프레임워크 |
 | kcenon-logger-system | 0.1.3 | 12 | 플러그인 작성기, 암호화, 모듈 아키텍처를 지원하는 C++20 비동기 로깅 프레임워크 |
-| kcenon-container-system | 1.0.0 | 2 | 스레드 안전 연산과 메시징 연동을 제공하는 C++20 컨테이너 시스템 |
+| kcenon-container-system | 2.0.0 | 0 | 스레드 안전 연산과 메시징 연동을 제공하는 C++20 컨테이너 시스템 |
 | kcenon-monitoring-system | 0.1.0 | 8 | 메트릭 수집, 분산 추적, 컨테이너 모니터링을 제공하는 C++20 모니터링 시스템 |
 | kcenon-database-system | 0.1.1 | 4 | PostgreSQL, SQLite, MongoDB, Redis 통합 접근을 제공하는 C++20 Core DAL 라이브러리 |
 | kcenon-network-system | 0.1.1 | 11 | TCP/UDP, HTTP/1.1, WebSocket, TLS 1.3을 지원하는 C++20 비동기 네트워크 라이브러리 |
