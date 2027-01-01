@@ -17,7 +17,7 @@ A consumer resolves `<version>#<port-version>`, for example `0.3.2#3`.
 
 | Package | Version | Port version | Description |
 |---------|---------|--------------|-------------|
-| kcenon-common-system | 0.2.0 | 3 | C++20 foundation library providing Result<T> pattern, interfaces, and common utilities |
+| kcenon-common-system | 2.0.0 | 0 | C++20 foundation library providing Result<T> pattern, interfaces, and common utilities |
 | kcenon-thread-system | 0.3.2 | 3 | C++20 multithreading framework with lock-free queues and adaptive optimization |
 | kcenon-logger-system | 0.1.3 | 12 | C++20 async logging framework with pluggable writers, encryption, and modular architecture |
 | kcenon-container-system | 1.0.0 | 2 | Advanced C++20 Container System with Thread-Safe Operations and Messaging Integration |
