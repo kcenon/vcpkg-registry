@@ -41,7 +41,7 @@ docs/
 | 0 | `kcenon-common-system` | `2.0.0#0` | `kcenon/common_system` |
 | 1 | `kcenon-thread-system` | `2.0.0#0` | `kcenon/thread_system` |
 | 1 | `kcenon-container-system` | `2.0.0#0` | `kcenon/container_system` |
-| 2 | `kcenon-logger-system` | `0.1.3#12` | `kcenon/logger_system` |
+| 2 | `kcenon-logger-system` | `2.0.0#0` | `kcenon/logger_system` |
 | 3 | `kcenon-monitoring-system` | `0.1.0#8` | `kcenon/monitoring_system` |
 | 3 | `kcenon-database-system` | `0.1.1#4` | `kcenon/database_system` |
 | 4 | `kcenon-network-system` | `0.1.1#11` | `kcenon/network_system` |
